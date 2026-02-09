@@ -1,0 +1,10 @@
+flask
+flask-socketio
+faster-whisper
+resemblyzer
+numpy
+torch
+soundfile
+pydub
+gunicorn
+eventlet

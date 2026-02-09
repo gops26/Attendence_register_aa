@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Attendance - Enroll</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="enroll">
+    <nav class="navbar">
+        <div class="nav-brand">Voice Attendance</div>
+        <div class="nav-links">
+            <a href="/">Check In</a>
+            <a href="/enroll" class="active">Enroll</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Staff Enrollment</h1>
+
+        <!-- Step 1: Select or create staff -->
+        <section class="card">
+            <h2>Step 1: Select Staff Member</h2>
+            <div class="form-group">
+                <label for="staff-select">Existing Staff</label>
+                <select id="staff-select">
+                    <option value="">-- Select staff --</option>
+                </select>
+            </div>
+            <p class="divider-text">or add new</p>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="new-name">Name</label>
+                    <input type="text" id="new-name" placeholder="Full name">
+                </div>
+                <div class="form-group">
+                    <label for="new-dept">Department</label>
+                    <input type="text" id="new-dept" placeholder="Department">
+                </div>
+                <button id="add-staff-btn" class="btn btn-secondary">Add Staff</button>
+            </div>
+        </section>
+
+        <!-- Step 2: Record voice samples -->
+        <section class="card">
+            <h2>Step 2: Record Voice Samples</h2>
+            <p class="subtitle">Record at least 3 samples (~10 seconds each). Speak naturally — say your name, a greeting, or read aloud.</p>
+
+            <button id="record-sample-btn" class="btn btn-primary" disabled>
+                Record Sample
+            </button>
+            <span id="sample-timer" class="timer"></span>
+
+            <div id="samples-list" class="samples-list"></div>
+            <p id="sample-count" class="muted">0 samples recorded</p>
+        </section>
+
+        <!-- Step 3: Submit -->
+        <section class="card">
+            <h2>Step 3: Submit Enrollment</h2>
+            <button id="submit-enroll-btn" class="btn btn-success" disabled>
+                Enroll Voiceprint
+            </button>
+            <div id="enroll-status" class="status"></div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
